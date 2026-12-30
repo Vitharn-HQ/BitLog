@@ -6,6 +6,13 @@ import time
 
 app = FastAPI(title="BitLog Pharma Integrity API")
 
+@app.middleware("http")
+async def mark_demo(request, call_next):
+    response = await call_next(request)
+    response.headers["X-Vitharn-Demo"] = "synthetic"
+    return response
+
+
 class Batch(BaseModel):
     id: str
     medicine_name: str
@@ -31,14 +38,15 @@ LEDGER = {
 @app.get("/verify/{batch_id}")
 async def verify_batch(batch_id: str):
     if batch_id not in LEDGER:
-        raise HTTPException(status_code=404, detail="Batch not found in secure ledger")
+        raise HTTPException(status_code=404, detail="Sample batch not found")
     
     return {
-        "status": "Authentic",
+        "status": "demo_match",
+        "simulation": True,
         "data": LEDGER[batch_id],
         "verification_time": time.time()
     }
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8018)
+    uvicorn.run(app, host="127.0.0.1", port=8018)

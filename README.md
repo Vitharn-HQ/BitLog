@@ -1,3 +1,5 @@
+> **Labs audit status: demonstration only.** Fictional batch records only; no actual pharmaceutical authenticity or blockchain verification. Backend-free frontend simulation; separate FastAPI sample API is not wired to browser. See [audit and run instructions](docs/LABS_AUDIT.md) for tested capabilities and limitations. Historical feature descriptions below are design ambitions, not validated product claims.
+
 # BitLog | Pharma Integrity Network
 > A Vitarn-HQ Project Factory Production
 

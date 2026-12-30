@@ -1,3 +1,5 @@
+> **Audit note:** This is a concept/prototype description; the current implementation uses synthetic/local demonstration data. Fictional batch records only; no actual pharmaceutical authenticity or blockchain verification. See [LABS_AUDIT.md](LABS_AUDIT.md) for verified scope.
+
 # BitLog: Blockchain-Based Pharmaceutical Authenticity Tracker
 ## Abstract
 

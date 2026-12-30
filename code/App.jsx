@@ -5,8 +5,11 @@ import { motion, AnimatePresence } from 'framer-motion';
 function App() {
   const [batchId, setBatchId] = useState('');
   const [result, setResult] = useState(null);
+  const [notFound, setNotFound] = useState(false);
 
   const handleSearch = () => {
+    if (batchId.trim().toUpperCase() !== 'BATCH-9021') { setResult(null); setNotFound(true); return; }
+    setNotFound(false);
     setResult({
       id: "BATCH-9021",
       name: "Vitar-C Forte",
@@ -20,9 +23,9 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] text-slate-800 font-sans flex">
+    <div className="min-h-screen bg-[#f8fafc] text-slate-800 font-sans flex flex-col lg:flex-row">
       {/* Sidebar */}
-      <aside className="w-72 bg-slate-900 text-slate-400 flex flex-col p-8 gap-10">
+      <aside className="w-full lg:w-72 bg-slate-900 text-slate-400 flex flex-col p-8 gap-10">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center">
             <Database className="text-white" size={24} />
@@ -34,10 +37,10 @@ function App() {
           <button className="flex items-center gap-3 p-3 bg-white/5 text-white rounded-xl font-bold text-xs uppercase tracking-widest">
             <Search size={16} /> Batch Verification
           </button>
-          <button className="flex items-center gap-3 p-3 hover:bg-white/5 rounded-xl transition font-bold text-xs uppercase tracking-widest">
+          <button disabled title="Not implemented in this demo" className="flex items-center gap-3 p-3 hover:bg-white/5 rounded-xl transition font-bold text-xs uppercase tracking-widest">
             <Truck size={16} /> Logistics Map
           </button>
-          <button className="flex items-center gap-3 p-3 hover:bg-white/5 rounded-xl transition font-bold text-xs uppercase tracking-widest">
+          <button disabled title="Not implemented in this demo" className="flex items-center gap-3 p-3 hover:bg-white/5 rounded-xl transition font-bold text-xs uppercase tracking-widest">
             <Shield size={16} /> Integrity Audits
           </button>
         </nav>
@@ -45,10 +48,10 @@ function App() {
         <div className="mt-auto p-5 bg-blue-900/20 rounded-3xl border border-blue-500/20">
           <div className="flex items-center gap-2 mb-2 text-blue-400">
             <Lock size={16} />
-            <span className="text-[10px] font-bold uppercase">Chain-Link Active</span>
+            <span className="text-[10px] font-bold uppercase">Fixture mode</span>
           </div>
           <p className="text-[10px] text-blue-200/50 leading-relaxed italic">
-            Pharmaceutical ledger is synced with the decentralized health network.
+            Only local sample data; not connected to a pharmaceutical ledger.
           </p>
         </div>
       </aside>
@@ -63,15 +66,17 @@ function App() {
               placeholder="Enter Batch ID (e.g. BATCH-9021)..."
               value={batchId}
               onChange={(e) => setBatchId(e.target.value)}
-              onKeyPress={(e) => e.key === 'Enter' && handleSearch()}
+              aria-label="Demo batch ID"
+              onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
             />
-          </div>
+          <button type="button" onClick={handleSearch} className="ml-2 px-4 py-2 rounded-lg bg-blue-600 text-white">Find demo batch</button></div>
           <div className="flex items-center gap-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest">
-            <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div> Node: 0x82...f2
+            <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div> Sample fixture
           </div>
         </header>
 
         <section className="p-10 flex-1 overflow-y-auto">
+      <div className="demo-notice" role="status" aria-live="polite"><strong>Local demo · synthetic data.</strong> Fictional batch records only; no actual pharmaceutical authenticity or blockchain verification.</div>
           <AnimatePresence mode='wait'>
             {result ? (
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="max-w-4xl mx-auto space-y-8">
@@ -81,7 +86,7 @@ function App() {
                     <p className="text-sm text-slate-500">Global Batch ID: {result.id}</p>
                   </div>
                   <div className="flex items-center gap-2 text-emerald-600 font-bold bg-emerald-50 px-4 py-2 rounded-full border border-emerald-100">
-                    <CheckCircle size={18} /> AUTHENTICATED
+                    <CheckCircle size={18} /> DEMO MATCH ONLY
                   </div>
                 </div>
 
@@ -103,10 +108,10 @@ function App() {
 
                   <div className="space-y-6">
                     <div className="bg-blue-600 p-8 rounded-[40px] text-white shadow-xl shadow-blue-600/20">
-                      <h3 className="text-xs font-bold uppercase tracking-widest mb-4">Origin Verified</h3>
+                      <h3 className="text-xs font-bold uppercase tracking-widest mb-4">Sample Origin</h3>
                       <p className="text-lg font-bold">{result.origin}</p>
                       <div className="mt-6 pt-6 border-t border-blue-400 flex justify-between items-center text-[10px] font-mono opacity-60">
-                        <span>SHA-256 SIGNATURE</span>
+                        <span>Illustrative hash</span>
                         <span>0x4290...e2d</span>
                       </div>
                     </div>
@@ -117,7 +122,7 @@ function App() {
                         <span className="text-emerald-500">4.2°C (Optimal)</span>
                       </div>
                       <div className="flex justify-between items-center text-sm font-bold">
-                        <span>Integrity</span>
+                        <span>Demo integrity</span>
                         <span className="text-emerald-500">100%</span>
                       </div>
                     </div>
@@ -127,7 +132,7 @@ function App() {
             ) : (
               <div className="h-full flex flex-col items-center justify-center text-slate-300 gap-6">
                 <Box size={80} className="opacity-20" />
-                <p className="font-bold uppercase tracking-widest text-xs">Enter a Batch ID to begin verification</p>
+                <p className="font-bold uppercase tracking-widest text-xs">{notFound ? 'No matching demo batch. Try BATCH-9021.' : 'Enter BATCH-9021 to view the sample record'}</p>
               </div>
             )}
           </AnimatePresence>
