@@ -30,7 +30,7 @@ function App() {
           <div className="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center">
             <Database className="text-white" size={24} />
           </div>
-          <span className="text-xl font-bold text-white tracking-tighter">BitLog</span>
+          <h1 className="text-xl font-bold text-white tracking-tighter">BitLog</h1>
         </div>
 
         <nav className="flex flex-col gap-2">
@@ -58,8 +58,8 @@ function App() {
 
       {/* Main Content */}
       <main className="flex-1 flex flex-col overflow-hidden">
-        <header className="h-24 bg-white border-b border-slate-100 px-10 flex items-center justify-between">
-          <div className="relative w-96">
+        <header className="min-h-24 bg-white border-b border-slate-100 px-4 py-4 sm:px-10 flex flex-col xl:flex-row gap-4 items-center justify-between">
+          <div className="relative w-full max-w-96">
             <div className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"><Search size={18} /></div>
             <input 
               className="w-full pl-12 pr-4 py-3 bg-slate-50 border border-slate-100 rounded-2xl text-sm outline-none focus:ring-2 ring-blue-500/10 transition"
@@ -75,7 +75,7 @@ function App() {
           </div>
         </header>
 
-        <section className="p-10 flex-1 overflow-y-auto">
+        <section className="p-4 sm:p-10 flex-1 overflow-y-auto">
       <div className="demo-notice" role="status" aria-live="polite"><strong>Local demo · synthetic data.</strong> Fictional batch records only; no actual pharmaceutical authenticity or blockchain verification.</div>
           <AnimatePresence mode='wait'>
             {result ? (
